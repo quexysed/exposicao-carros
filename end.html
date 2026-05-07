@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=<!DOCTYPE html>
+<html lang="pt-ao">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grand Auto Expo | Luxury Elite</title>
+    
+    <!-- Tipografia Old Money -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --ouro: #c5a059;
+            --preto: #050505;
+            --cinza-escuro: #111111;
+            --branco: #ffffff;
+            --transicao: 0.4s ease-in-out;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--preto);
+            color: var(--branco);
+            overflow-x: hidden;
+        }
+
+        /* --- Menu de Navegação --- */
+        header {
+            background: rgba(5, 5, 5, 0.98);
+            padding: 20px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(197, 160, 89, 0.3);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            color: var(--ouro);
+            font-size: 1.6rem;
+            text-decoration: none;
+            letter-spacing: 2px;
+        }
+
+        .contato-topo {
+            color: var(--ouro);
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: 600;
+            border-left: 1px solid #333;
+            padding-left: 15px;
+            margin-left: 15px;
+        }
+
+        nav button {
+            background: none;
+            border: none;
+            color: var(--branco);
+            margin-left: 20px;
+            cursor: pointer;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: var(--transicao);
+        }
+
+        nav button:hover { color: var(--ouro); }
+
+        /* --- Controle das Páginas --- */
+        .pagina {
+            display: none; 
+            padding: 80px 8%;
+            min-height: 80vh;
+            animation: fadeIn 0.8s ease;
+        }
+
+        .ativa { display: block; } 
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* --- Estilo Página INICIAL --- */
+        .hero {
+            text-align: center;
+            height: 70vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&q=80&w=1200');
+            background-size: cover;
+            background-position: center;
+        }
+
+        .hero h1 { font-family: 'Playfair Display', serif; font-size: 4rem; margin-bottom: 20px; }
+        .hero p { color: var(--ouro); text-transform: uppercase; letter-spacing: 4px; }
+
+        /* --- Estilo Página SHOWROOM --- */
+        .grid-carros {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .card {
+            background: var(--cinza-escuro);
+            border: 1px solid #222;
+            padding-bottom: 20px;
+            transition: var(--transicao);
+        }
+
+        .card:hover { border-color: var(--ouro); transform: translateY(-5px); }
+
+        .foto-carro {
+            width: 100%;
+            height: 220px;
+            background-size: cover;
+            background-position: center;
+            margin-bottom: 20px;
+        }
+
+        .card h3 { padding: 0 20px; font-family: 'Playfair Display', serif; color: var(--ouro); margin-bottom: 10px; }
+        .card p { padding: 0 20px; font-size: 0.9rem; color: #aaa; }
+
+        /* --- Estilo Página CADASTRO --- */
+        .form-box {
+            max-width: 600px;
+            margin: 0 auto;
+            background: var(--cinza-escuro);
+            padding: 40px;
+            border: 1px solid var(--ouro);
+        }
+
+        .form-box h2 { font-family: 'Playfair Display', serif; margin-bottom: 15px; text-align: center; }
+        
+        .info-contato-cadastro {
+            text-align: center;
+            margin-bottom: 30px;
+            color: #888;
+            font-size: 0.9rem;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 15px;
+            margin-bottom: 20px;
+            background: #1a1a1a;
+            border: 1px solid #333;
+            color: white;
+            outline: none;
+        }
+
+        input:focus { border-color: var(--ouro); }
+
+        .btn-enviar {
+            width: 100%;
+            padding: 15px;
+            background: var(--ouro);
+            border: none;
+            color: black;
+            font-weight: bold;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: var(--transicao);
+        }
+
+        .btn-enviar:hover { background: #b38f4d; }
+
+        /* --- Rodapé --- */
+        footer {
+            padding: 50px;
+            text-align: center;
+            border-top: 1px solid #222;
+            font-size: 0.8rem;
+            color: #555;
+        }
+
+        .contato-footer {
+            color: var(--ouro);
+            text-decoration: none;
+            display: block;
+            margin-top: 10px;
+            font-size: 1rem;
+        }
+
+        /* Responsividade */
+        @media (max-width: 768px) {
+            .contato-topo { display: none; }
+            .hero h1 { font-size: 2.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <a href="#" class="logo" onclick="trocarPagina('home')">HERITAGE EXPO</a>
+        <nav style="display: flex; align-items: center;">
+            <button onclick="trocarPagina('home')">Início</button>
+            <button onclick="trocarPagina('showroom')">Showroom</button>
+            <button onclick="trocarPagina('cadastro')">Cadastro</button>
+            <a href="tel:+244923559932" class="contato-topo">+244 923 559 932</a>
+        </nav>
+    </header>
+
+    <!-- PÁGINA 1: HOME -->
+    <main id="home" class="pagina ativa">
+        <section class="hero">
+            <p>Luanda - Angola</p>
+            <h1>O Legado Automóvel</h1>
+            <div style="margin-top: 30px;">
+                <button onclick="trocarPagina('showroom')" style="padding: 15px 30px; background: var(--ouro); border: none; cursor: pointer; font-weight: bold;">Explorar Exposição</button>
+            </div>
+        </section>
+        <section style="margin-top: 50px; text-align: center;">
+            <h2 style="font-family: 'Playfair Display', serif;">A Exclusividade em Cada Detalhe</h2>
+            <p style="max-width: 700px; margin: 20px auto; color: #888;">Nesta exposição, apresentamos os veículos que definiram eras. Da engenharia clássica aos supercarros modernos.</p>
+        </section>
+    </main>
+
+    <!-- PÁGINA 2: SHOWROOM -->
+    <main id="showroom" class="pagina">
+        <h2 style="font-family: 'Playfair Display', serif; text-align: center; font-size: 2.5rem; color: var(--ouro);">Nossa Galeria</h2>
+        <div class="grid-carros">
+            <div class="card">
+                <div class="foto-carro" style="background-image: url('https://images.unsplash.com/photo-1525609004556-c46c7d6cf023?q=80&w=500');"></div>
+                <h3>Stuttgart Legend</h3>
+                <p>Performance alemã purista com design aerodinâmico.</p>
+            </div>
+            <div class="card">
+                <div class="foto-carro" style="background-image: url('https://images.unsplash.com/photo-1605559424843-9e4c228bf1c2?q=80&w=500');"></div>
+                <h3>Midnight GT-R</h3>
+                <p>O ícone das pistas japonesas restaurado para a perfeição.</p>
+            </div>
+            <div class="card">
+                <div class="foto-carro" style="background-image: url('https://images.unsplash.com/photo-1502877338535-766e1452684a?q=80&w=500');"></div>
+                <h3>Phantom Luxury</h3>
+                <p>O auge do conforto e da presença majestosa nas estradas.</p>
+            </div>
+        </div>
+    </main>
+
+    <!-- PÁGINA 3: CADASTRO -->
+    <main id="cadastro" class="pagina">
+        <div class="form-box">
+            <h2>Registro de Visitante VIP</h2>
+            <div class="info-contato-cadastro">
+                Dúvidas? Fale connosco: <a href="tel:+244923559932" style="color: var(--ouro); text-decoration: none;">+244 923 559 932</a>
+            </div>
+            <form id="cadastroForm">
+                <input type="text" placeholder="Nome Completo" required>
+                <input type="email" placeholder="E-mail de Contacto" required>
+                <input type="tel" placeholder="Seu WhatsApp" required>
+                <select required>
+                    <option value="">Tipo de Interesse</option>
+                    <option value="visitante">Apenas Visitante</option>
+                    <option value="colecionador">Sou Colecionador</option>
+                    <option value="imprensa">Imprensa</option>
+                </select>
+                <textarea rows="4" placeholder="Alguma observação ou veículo que possui?"></textarea>
+                <button type="submit" class="btn-enviar">Finalizar Cadastro</button>
+            </form>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Grand Auto Expo Angola | Projetado para Elite</p>
+        <a href="tel:+244923559932" class="contato-footer">Contacto: +244 923 559 932</a>
+    </footer>
+
+    <!-- LÓGICA DE TROCA DE PÁGINA -->
+    <script>
+        function trocarPagina(idPagina) {
+            const paginas = document.querySelectorAll('.pagina');
+            paginas.forEach(p => p.classList.remove('ativa'));
+            document.getElementById(idPagina).classList.add('ativa');
+            window.scrollTo(0, 0);
+        }
+
+        document.getElementById('cadastroForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Cadastro realizado com sucesso! Em breve entraremos em contacto.');
+            this.reset();
+        });
+    </script>
+
+</body>
+</html>, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    
+</body>
+</html>
